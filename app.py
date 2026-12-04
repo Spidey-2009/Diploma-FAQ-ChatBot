@@ -65,21 +65,7 @@ MAX_NET_ERRORS   = 2
 # 1️⃣  GROQ API KEYS
 # ─────────────────────────────────────────────────────────────────────────────
 GROQ_API_KEYS = [
-    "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",
-    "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",
-    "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",
-    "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",
-    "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",
-    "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",
-    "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",
-    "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",
-    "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",
-    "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",
-    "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",
-    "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",
     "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",
-    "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",
-    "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",
     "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",
     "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",
     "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",
@@ -91,52 +77,20 @@ GROQ_API_KEYS = [
 # 2️⃣  OPENAI API KEYS
 # ─────────────────────────────────────────────────────────────────────────────
 OPENAI_API_KEYS = [
-     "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",
-     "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",
-     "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",
-     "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",
-     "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",
-     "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",
-     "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",
-     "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",
-     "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",
-     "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",
-     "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",
+#keep your own open ai api keys
 ]
-
 # ─────────────────────────────────────────────────────────────────────────────
 # 3️⃣  GEMINI API KEYS
 # ─────────────────────────────────────────────────────────────────────────────
 GEMINI_API_KEYS = [
-    "AQ.Ab8RN6KO23z1uAtLhHbu5A93OarFGFUlEoaZOeZlk5IGwRlEeg",
-    "AQ.Ab8RN6KTgpXxPtquxAMigJKZOimrSoenJneulmtQeXqokWiH3g",
-    "AQ.Ab8RN6Jb_XevJChUqLlmGKQ5aTWRyMTRiaHDHC-1N6cJOX-CBQ",
-    "AQ.Ab8RN6Ion1bPR0bDkfCKepqCcLQAYvX1x52ha6I1iI7sr3cxJQ",
-    "AQ.Ab8RN6JVwtdLl3R79N6IpZgJ2-8DB4yD0OxiQftVxv8ACFwHLg",
-    "AQ.Ab8RN6IvmfilqJMuw65dYMowtTuOSsG-iI0DFuDFZd-d4aYkvg",
-    "AQ.Ab8RN6I_MXpgsT6vRr8JKujnKdbE131FQTC3WOL8wJ_xNGPuCQ",
-    "AQ.Ab8RN6IX0KMNbttT61fArxlxRvJRJ0LyTtoYdU10EEy0H-t5Rw",
-    "AQ.Ab8RN6J6d7KjHATNBhgHHIo3OFwKUKoy4-H3bzl85dIaVagxbg0",
-    "AQ.Ab8RN6LK4e-OHejOTPwJTQ_OLoZzrcQ-cAUxI5JMSnTEIhYpyw",
-    "AQ.Ab8RN6LiprjSor-uQeiZ9sff3c7yTtp1mSMBrWUsaf9v5qdolg",
-    "AQ.Ab8RN6KBjQnmgQQqGkIsDC_D0gr6iZUybQq-z2HOUX3roozRXQ",
+#keep your own gemini api keys
 ]
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 4️⃣  DEEPSEEK API KEYS
 # ─────────────────────────────────────────────────────────────────────────────
 DEEPSEEK_API_KEYS = [
-    "sk-47222adb106a436d8eb1910b2d6d45c9",
-    "sk-6a95de92464d4ed48997b3b44fd403c3",
-    "sk-cd2253bcc4224718af3fc35f1e5c602f",
-    "sk-d84ef9da79b64b8da4805c6d3ed24749",
-    "sk-e7e93e4df4e644b3b1dcc86f71964167",
-    "sk-b338e4bbf95e40718e290352fe8b6b0c",
-    "sk-10a1d598472d43e1b9da57cf39f78487",
-    "sk-cb90e76da8364cae8c1e708fee9d5b20",
-    "sk-2b72b068ffdf4266921a07bd4a594e77",
-    "sk-e9735d5197e946ff9c2787ee91610772",
-    "sk-ebf193ec2ff74dc687b2cb8e57b4a46c",
+ #keep your own deepseek api keys
 ]
 
 # ─────────────────────────────────────────────────────────────────────────────
