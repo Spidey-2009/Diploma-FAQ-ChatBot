@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diploma Chatbot — Diploma FAQ Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar" id="navbar">
+    <a href="#" class="nav-logo">🎓 Diploma Chatbot</a>
+    <div class="nav-links" id="navLinks">
+        <a href="#home"      class="nav-link">Home</a>
+        <a href="#features"  class="nav-link">Features</a>
+        <a href="#questions" class="nav-link">FAQ</a>
+        <a href="#how"       class="nav-link">How It Works</a>
+        <a href="#contact"   class="nav-link">Resources</a>
+        <button class="nav-cta" onclick="openChat()">💬 Chat Now</button>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+
+<!-- Mobile Drawer -->
+<div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+        <span class="nav-logo">🎓 Diploma Chatbot</span>
+        <button onclick="toggleMenu()" class="drawer-close">✕</button>
+    </div>
+    <a href="#home"      onclick="toggleMenu()">🏠 Home</a>
+    <a href="#features"  onclick="toggleMenu()">⭐ Features</a>
+    <a href="#questions" onclick="toggleMenu()">❓ Popular Questions</a>
+    <a href="#how"       onclick="toggleMenu()">📋 How It Works</a>
+    <a href="#contact"   onclick="toggleMenu()">🔗 Official Resources</a>
+    <button class="drawer-cta" onclick="openChat(); toggleMenu()">💬 Open Chat</button>
+</div>
+<div class="drawer-overlay" id="drawerOverlay" onclick="toggleMenu()"></div>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+    <div class="hero-blobs">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+    </div>
+    <div class="hero-content">
+        <div class="hero-tag">✨ For Andhra Pradesh Diploma Students</div>
+        <h1 class="hero-title">
+            Get Instant Answers<br>
+            to <span class="grad-text">All Diploma</span><br>
+            Questions
+        </h1>
+        <p class="hero-sub">
+            POLYCET · Admissions · Scholarships · Branches · Government Jobs · B.Tech Lateral Entry
+            — everything in one place, answered in seconds.
+        </p>
+        <div class="hero-actions">
+            <button class="btn-hero" onclick="openChat()">💬 Start Chatting — It's Free</button>
+            <a href="#features" class="btn-ghost">Explore Features ↓</a>
+        </div>
+        <div class="hero-pills">
+            <span>📝 POLYCET</span>
+            <span>💸 Scholarships</span>
+            <span>🎓 B.Tech Lateral</span>
+            <span>🏛️ Govt Jobs</span>
+            <span>⚙️ Branches</span>
+        </div>
+    </div>
+    <div class="phone-wrap">
+        <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+                <div class="ps-header">🤖 Diploma Chatbot <span class="ps-dot"></span></div>
+                <div class="ps-msg bot-m" style="animation-delay:.2s">Hello! Ask me anything about Diploma education 👋</div>
+                <div class="ps-msg usr-m" style="animation-delay:.8s">What is POLYCET?</div>
+                <div class="ps-msg bot-m" style="animation-delay:1.4s">POLYCET is the entrance test for diploma admissions in AP. Pass 10th to be eligible ✅</div>
+                <div class="ps-typing" style="animation-delay:2s"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Bar -->
+<div class="stats-bar">
+    <div class="stat-item"><strong>831+</strong><span>Questions in Database</span></div>
+    <div class="stat-div"></div>
+    <div class="stat-item"><strong>23</strong><span>Topics Covered</span></div>
+    <div class="stat-div"></div>
+    <div class="stat-item"><strong>24/7</strong><span>Always Available</span></div>
+    <div class="stat-div"></div>
+    <div class="stat-item"><strong>Free</strong><span>No Login Needed</span></div>
+</div>
+
+<!-- ══ FEATURES ══ -->
+<section class="section features-sec" id="features">
+    <div class="sec-label">What I Can Help With</div>
+    <h2 class="sec-title">Everything About Diploma Education</h2>
+    <p class="sec-sub">From first-year admission to final-year placements — one chatbot covers it all.</p>
+    <div class="feat-grid">
+        <div class="feat-card reveal" style="--d:0s">
+            <div class="feat-ico">📝</div>
+            <h3>Admissions & POLYCET</h3>
+            <p>Eligibility, exam pattern, syllabus, rank cards, counselling steps.</p>
+        </div>
+        <div class="feat-card reveal" style="--d:.08s">
+            <div class="feat-ico">💸</div>
+            <h3>Fees & Scholarships</h3>
+            <p>SC/ST/BC/EBC/Minority scholarships, AP ePASS, fee structure details.</p>
+        </div>
+        <div class="feat-card reveal" style="--d:.16s">
+            <div class="feat-ico">🏫</div>
+            <h3>Branches & Colleges</h3>
+            <p>CSE, ECE, Mechanical, Civil, Chemical — scope, salary, career path.</p>
+        </div>
+        <div class="feat-card reveal" style="--d:.24s">
+            <div class="feat-ico">🏛️</div>
+            <h3>Government Jobs</h3>
+            <p>APPSC, RRB JE, SSC JE, Railways, PWD — eligibility and process.</p>
+        </div>
+        <div class="feat-card reveal" style="--d:.32s">
+            <div class="feat-ico">🎓</div>
+            <h3>B.Tech Lateral Entry</h3>
+            <p>ECET exam, process, top colleges, fee for 2nd year B.Tech direct admission.</p>
+        </div>
+        <div class="feat-card reveal" style="--d:.40s">
+            <div class="feat-ico">🌍</div>
+            <h3>Higher Studies & Abroad</h3>
+            <p>M.Tech, certifications, abroad options, career planning after diploma.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ══ POPULAR QUESTIONS ══ -->
+<section class="section questions-sec" id="questions">
+    <div class="sec-label">Tap to Ask Instantly</div>
+    <h2 class="sec-title">Popular Questions</h2>
+    <p class="sec-sub">Click any question — the chatbot opens and answers it right away. No typing needed!</p>
+    <div class="q-grid">
+        <button class="q-btn reveal" onclick="askNow('What is a diploma course?')">📚 What is a diploma course?</button>
+        <button class="q-btn reveal" onclick="askNow('What is POLYCET?')">📝 What is POLYCET?</button>
+        <button class="q-btn reveal" onclick="askNow('Who is eligible for diploma admission?')">👤 Who can join diploma?</button>
+        <button class="q-btn reveal" onclick="askNow('What are the diploma fees in Andhra Pradesh?')">💰 What are diploma fees?</button>
+        <button class="q-btn reveal" onclick="askNow('How to do B.Tech after diploma?')">🎓 B.Tech after diploma?</button>
+        <button class="q-btn reveal" onclick="askNow('What scholarships are available for diploma students?')">💸 Scholarships available?</button>
+        <button class="q-btn reveal" onclick="askNow('What government jobs can diploma holders get?')">🏛️ Government jobs?</button>
+        <button class="q-btn reveal" onclick="askNow('What is ECET exam?')">📋 What is ECET?</button>
+        <button class="q-btn reveal" onclick="askNow('Which is the best branch in diploma?')">⚙️ Best diploma branch?</button>
+        <button class="q-btn reveal" onclick="askNow('How many years is the diploma course?')">📅 Diploma duration?</button>
+        <button class="q-btn reveal" onclick="askNow('What is AP ePASS scholarship and how to apply?')">🌐 AP ePASS Scholarship?</button>
+        <button class="q-btn reveal" onclick="askNow('What are placement opportunities after diploma?')">💼 Placements info?</button>
+        <button class="q-btn reveal" onclick="askNow('What is the POLYCET syllabus?')">📖 POLYCET Syllabus?</button>
+        <button class="q-btn reveal" onclick="askNow('Can I apply for RRB JE after diploma?')">🚂 RRB JE eligibility?</button>
+        <button class="q-btn reveal" onclick="askNow('What are the top polytechnic colleges in Andhra Pradesh?')">🏫 Top AP Colleges?</button>
+        <button class="q-btn reveal" onclick="askNow('What is the salary after diploma?')">💵 Salary after diploma?</button>
+    </div>
+</section>
+
+<!-- ══ HOW IT WORKS ══ -->
+<section class="section how-sec" id="how">
+    <div class="sec-label">Simple Process</div>
+    <h2 class="sec-title">How It Works</h2>
+    <p class="sec-sub">3 easy steps — no login, no registration, no app download needed.</p>
+    <div class="steps-row">
+        <div class="step-card reveal">
+            <div class="step-num">1</div>
+            <div class="step-ico">💬</div>
+            <h3>Open the Chat</h3>
+            <p>Click the blue chat button at the bottom-right or press "Chat Now".</p>
+        </div>
+        <div class="step-arrow reveal">→</div>
+        <div class="step-card reveal">
+            <div class="step-num">2</div>
+            <div class="step-ico">⌨️</div>
+            <h3>Type Your Question</h3>
+            <p>Ask in simple English — like "What is POLYCET?" or "Scholarship for SC students?"</p>
+        </div>
+        <div class="step-arrow reveal">→</div>
+        <div class="step-card reveal">
+            <div class="step-num">3</div>
+            <div class="step-ico">✅</div>
+            <h3>Get Clear Answer</h3>
+            <p>Receive a simple, detailed answer in seconds — easy to read and understand.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ══ RESOURCES ══ -->
+<section class="section contact-sec" id="contact">
+    <div class="sec-label">Official Links</div>
+    <h2 class="sec-title">AP Diploma Official Resources</h2>
+    <p class="sec-sub">Official government websites for all AP diploma-related information.</p>
+    <div class="res-grid">
+        <a href="https://sbtet.ap.gov.in" target="_blank" class="res-card reveal">
+            <div class="res-ico">🏛️</div>
+            <h3>SBTET AP</h3>
+            <p>State Board of Technical Education — results, notifications, exams.</p>
+            <span class="res-link">sbtet.ap.gov.in ↗</span>
+        </a>
+        <a href="https://polycetap.nic.in" target="_blank" class="res-card reveal">
+            <div class="res-ico">📝</div>
+            <h3>POLYCET Portal</h3>
+            <p>Apply for POLYCET, download hall ticket, check results and rank.</p>
+            <span class="res-link">polycetap.nic.in ↗</span>
+        </a>
+        <a href="https://cets.apsche.ap.gov.in/ECET/ECET/ECET_HomePage.aspx" target="_blank" class="res-card reveal">
+            <div class="res-ico">🎓</div>
+            <h3>ECET Portal</h3>
+            <p>Apply for ECET, B.Tech lateral entry counselling and seat allotment.</p>
+            <span class="res-link">ecetap.nic.in ↗</span>
+        </a>
+        <a href="https://epass.apcfss.in" target="_blank" class="res-card reveal">
+            <div class="res-ico">💸</div>
+            <h3>AP ePASS</h3>
+            <p>Apply for SC/ST/BC/EBC scholarships — official AP scholarship portal.</p>
+            <span class="res-link">epass.apcfss.in ↗</span>
+        </a>
+    </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-logo">🎓 Diploma Chatbot</div>
+        <p>Helping Andhra Pradesh diploma students get clear answers — instantly.</p>
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#questions">FAQ</a>
+            <a href="#contact">Resources</a>
+        </div>
+        <p class="footer-copy">© 2026 Diploma FAQ Chatbot · Developed by Diploma CSE Students · AP, India</p>
+    </div>
+</footer>
+
+<!-- ══ FLOATING CHAT BUTTON ══ -->
+<button class="fab" id="fab" onclick="openChat()" title="Chat with Diploma Chatbot">
+    <span class="fab-icon">💬<span class="fab-pulse"></span></span>
+    <span class="fab-label">Ask Me!</span>
+</button>
+
+<!-- ══ CHAT OVERLAY ══ -->
+<div class="chat-overlay" id="chatOverlay" onclick="closeChat()"></div>
+
+<!-- ══ CHAT WINDOW ══ -->
+<div class="chat-window" id="chatWindow">
+
+    <!-- ── HEADER ── -->
+    <div class="cw-header" id="cwHeader">
+        <div class="cw-left">
+            <div class="cw-avatar">🤖</div>
+            <div class="cw-info">
+                <div class="cw-name">Diploma Chatbot</div>
+                <div class="cw-status"><span class="cw-dot"></span>Online</div>
+            </div>
+        </div>
+        <div class="cw-actions" id="cwActions">
+            <button class="cw-btn cw-btn-clear" onclick="confirmClear()" title="Clear Chat"><span>🗑️</span> <span class="btn-text">Clear</span></button>
+            <button class="cw-btn cw-btn-close" onclick="closeChat()" title="Close Chat"><span>✕</span> <span class="btn-text">Close</span></button>
+        </div>
+    </div>
+
+    <!-- ── MESSAGES ── -->
+    <div class="cw-body" id="chatBox">
+
+        {% if chat_history|length == 0 %}
+        <div class="welcome-wrap">
+            <div class="welcome-card">
+                <div class="wc-emoji">👋</div>
+                <h3>Hello! I'm Diploma Chatbot</h3>
+                <p>I can answer any question about diploma education in Andhra Pradesh. Try asking below!</p>
+                <div class="wc-chips">
+                    <button onclick="quickAsk('What is POLYCET?')">POLYCET Info</button>
+                    <button onclick="quickAsk('Scholarship details for diploma students')">Scholarships</button>
+                    <button onclick="quickAsk('B.Tech after diploma process')">B.Tech Lateral</button>
+                    <button onclick="quickAsk('Government jobs after diploma')">Govt Jobs</button>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% for chat in chat_history %}
+        <div class="msg-wrap user-wrap">
+            <div class="msg user-msg">{{ chat.user }}</div>
+            <div class="msg-av user-av">👤</div>
+        </div>
+        <div class="msg-wrap bot-wrap">
+            <div class="msg-av bot-av">🤖</div>
+            <div class="msg bot-msg">{{ chat.bot|safe }}</div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <!-- ── INPUT ── -->
+    <div class="cw-input-wrap">
+        <form id="chatForm" autocomplete="off">
+            <div class="cw-input-box">
+                <input type="text" id="msg" placeholder="Type your question here..." spellcheck="false" maxlength="300">
+                <button type="submit" class="cw-send" id="sendBtn" title="Send">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </form>
+        <div class="cw-hint">Ask in simple English · e.g. "What is POLYCET?" or "Scholarships for BC students"</div>
+    </div>
+
+    <!-- ── CLEAR CONFIRM MODAL ── -->
+    <div class="clear-modal" id="clearModal">
+        <div class="clear-box">
+            <div class="clear-icon">🗑️</div>
+            <h3>Clear Chat?</h3>
+            <p>All messages will be deleted. This cannot be undone.</p>
+            <div class="clear-btns">
+                <button onclick="cancelClear()" class="cb-no">Cancel</button>
+                <a href="/reset" style="flex:1;display:flex;">
+                    <button class="cb-yes" style="width:100%;">Yes, Clear</button>
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div><!-- end chat-window -->
+
+<!-- ══ JAVASCRIPT ══ -->
+<script>
+// Header is now identical and responsive on all viewport widths, no JS detection bar swapping required
+
+// ── Navbar scroll + active link ──
+window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    const sections = ['home','features','questions','how','contact'];
+    let current = '';
+    sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && window.scrollY >= el.offsetTop - 120) current = id;
+    });
+    document.querySelectorAll('.nav-link').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+});
+
+// ── Mobile Drawer ──
+function toggleMenu() {
+    const d = document.getElementById('mobileDrawer');
+    const o = document.getElementById('drawerOverlay');
+    const h = document.getElementById('hamburger');
+    const open = d.classList.toggle('open');
+    o.classList.toggle('show', open);
+    if (h) h.classList.toggle('active', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+}
+
+// ── Scroll reveal ──
+const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('revealed'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// ── Chat open / close ──
+function openChat() {
+    document.getElementById('chatWindow').classList.add('open');
+    const overlay = document.getElementById('chatOverlay');
+    if (overlay) overlay.classList.add('show');
+    document.getElementById('fab').style.display = 'none';
+    scrollBottom();
+    setTimeout(() => document.getElementById('msg').focus(), 350);
+}
+function closeChat() {
+    const w = document.getElementById('chatWindow');
+    const overlay = document.getElementById('chatOverlay');
+    w.classList.add('closing');
+    if (overlay) overlay.classList.remove('show');
+    setTimeout(() => {
+        w.classList.remove('open');
+        w.classList.remove('closing');
+        document.getElementById('fab').style.display = 'flex';
+    }, 300);
+}
+
+// ── Clear confirm ──
+function confirmClear() { document.getElementById('clearModal').classList.add('show'); }
+function cancelClear()  { document.getElementById('clearModal').classList.remove('show'); }
+
+// ── Scroll bottom ──
+function scrollBottom() {
+    const b = document.getElementById('chatBox');
+    if (b) {
+        b.scrollTop = b.scrollHeight;
+        setTimeout(() => {
+            b.scrollTo({
+                top: b.scrollHeight,
+                behavior: 'smooth'
+            });
+        }, 60);
+    }
+}
+
+// ── Add messages ──
+function addUser(text) {
+    document.getElementById('chatBox').innerHTML += `
+    <div class="msg-wrap user-wrap">
+        <div class="msg user-msg">${escHtml(text)}</div>
+        <div class="msg-av user-av">👤</div>
+    </div>`;
+    scrollBottom();
+}
+function addBot(html) {
+    document.getElementById('chatBox').innerHTML += `
+    <div class="msg-wrap bot-wrap">
+        <div class="msg-av bot-av">🤖</div>
+        <div class="msg bot-msg">${html}</div>
+    </div>`;
+    scrollBottom();
+}
+function showTyping() {
+    document.getElementById('chatBox').innerHTML += `
+    <div class="msg-wrap bot-wrap" id="typingRow">
+        <div class="msg-av bot-av">🤖</div>
+        <div class="typing-bubble"><span></span><span></span><span></span></div>
+    </div>`;
+    scrollBottom();
+}
+function hideTyping() { const t = document.getElementById('typingRow'); if (t) t.remove(); }
+function escHtml(s)   { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// ── Send message ──
+const form    = document.getElementById('chatForm');
+const input   = document.getElementById('msg');
+const sendBtn = document.getElementById('sendBtn');
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    addUser(msg);
+    input.value     = '';
+    input.disabled  = true;
+    sendBtn.disabled = true;
+    showTyping();
+
+    try {
+        const res  = await fetch('/chat', {
+            method : 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body   : 'msg=' + encodeURIComponent(msg)
+        });
+        const data = await res.json();
+        hideTyping();
+        addBot(data.reply);
+    } catch {
+        hideTyping();
+        addBot('<p>⚠️ Something went wrong. Please try again.</p>');
+    } finally {
+        input.disabled   = false;
+        sendBtn.disabled = false;
+        input.focus();
+    }
+});
+
+// ── Ask from landing page ──
+function askNow(q) {
+    openChat();
+    setTimeout(() => {
+        input.value = q;
+        form.dispatchEvent(new Event('submit'));
+    }, 450);
+}
+
+// ── Quick chips inside chat ──
+function quickAsk(q) {
+    input.value = q;
+    form.dispatchEvent(new Event('submit'));
+}
+
+// ── Init ──
+window.onload = () => {
+    const chatBox = document.getElementById('chatBox');
+    const hasMessages = chatBox.querySelector('.msg-wrap') !== null;
+    if (hasMessages) {
+        scrollBottom();
+    }
+};
+</script>
+</body>
+</html>
